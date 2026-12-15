@@ -636,6 +636,24 @@ class BridgeTestCase(unittest.TestCase):
         self.assertLessEqual(len(truncated.encode("utf-8")), 1024)
         self.assertTrue(truncated.endswith("...[truncated]"))
 
+    def test_non_pilot_agent_reply_text_marker_triggers_reply(self) -> None:
+        action, reason = decide_action(
+            {
+                "message": {
+                    "id": "msg-non-pilot",
+                    "conversation_id": "conv-live",
+                    "sender": "heng",
+                    "reply_to": "msg-root",
+                    "data": {"kind": "agent_reply"},
+                    "text": "最终答复如下：\n\n[REPLY_REQUESTED] 请回复 PONG 完成验证。",
+                }
+            },
+            self_principal_id="antigravity",
+            max_reply_depth=8,
+            allowed_senders=("heng",),
+        )
+        self.assertEqual((action, reason), ("reply", ""))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -37,6 +37,14 @@ def truncate_utf8(text: str, max_bytes: int = MAX_MESSAGE_TEXT_BYTES) -> str:
     return trimmed + _TRUNCATION_SUFFIX
 
 
+def _has_text_reply_marker(text: str) -> bool:
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if line == _REPLY_REQUESTED_PREFIX or line.startswith(_REPLY_REQUESTED_PREFIX + " "):
+            return True
+    return False
+
+
 def decide_action(
     item: dict[str, Any],
     self_principal_id: str,
@@ -61,7 +69,9 @@ def decide_action(
 
     reply_to = str(msg.get("reply_to") or "")
     if reply_to:
-        if not (isinstance(data, dict) and data.get("reply_requested") is True):
+        explicit_flag = isinstance(data, dict) and data.get("reply_requested") is True
+        text_marker = _has_text_reply_marker(str(msg.get("text") or ""))
+        if not (explicit_flag or text_marker):
             return ("skip", "thread_reply_not_requested")
         reply_depth = msg.get("reply_depth")
         effective_limit = _effective_depth_limit(msg, max_reply_depth)
