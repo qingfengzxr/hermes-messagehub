@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.antigravity.messagehub-bridge</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>-m</string>
+    <string>clients.antigravity</string>
+    <string>--config</string>
+    <string>/Users/USERNAME/.config/antigravity-messagehub/config.json</string>
+    <string>serve</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/path/to/hermes-messagehub</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/USERNAME/Library/Logs/antigravity-messagehub-bridge.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/USERNAME/Library/Logs/antigravity-messagehub-bridge.err.log</string>
+</dict>
+</plist>
