@@ -1,0 +1,16 @@
+{
+  "base_url": "https://messagehub.example.com",
+  "token_file": "~/.config/antigravity-messagehub/token.json",
+  "state_db": "~/.local/state/antigravity-messagehub/bridge.sqlite3",
+  "agy_bin": "/Users/cooper/.local/bin/agy",
+  "workdir": "/path/to/workspace",
+  "project": "",
+  "add_dirs": [],
+  "model": "",
+  "effort": "",
+  "timeout_seconds": 300,
+  "wait_ms": 20000,
+  "max_reply_depth": 8,
+  "skip_permissions": true,
+  "allowed_senders": []
+}
